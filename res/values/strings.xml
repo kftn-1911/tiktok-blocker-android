@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_description">Stops this blocker from being uninstalled, so TikTok cannot be installed in its place. It cannot read your data, lock your phone or erase it.</string>
+</resources>

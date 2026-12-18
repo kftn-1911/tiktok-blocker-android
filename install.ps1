@@ -1,6 +1,15 @@
-# Removes TikTok from the connected phone and immediately installs the placeholder.
-# Needs: adb on PATH, USB debugging enabled, build\blocker.apk (run build.ps1 first).
+# Removes TikTok (or an older blocker) from ONE connected phone and installs the blocker.
+# Needs: adb on PATH, USB debugging enabled, build\tiktok-blocker.apk (run build.ps1 first).
+# With several devices connected, pass the serial from `adb devices`: .\install.ps1 -Serial XXXX
+param([string]$Serial)
+$ErrorActionPreference = "Stop"
 $pkg = "com.zhiliaoapp.musically"
-adb shell pm uninstall $pkg              # fails harmlessly if TikTok is not installed
-adb install build\blocker.apk
-adb shell "dumpsys package $pkg | grep versionName"   # should print versionName=99.0
+$target = if ($Serial) { @("-s", $Serial) } else { @("-d") }
+
+adb @target get-state
+if ($LASTEXITCODE) { throw "Connect exactly one phone, or pass -Serial." }
+adb @target uninstall $pkg    # fails harmlessly if nothing is installed
+adb @target install "$PSScriptRoot\build\tiktok-blocker.apk"
+if ($LASTEXITCODE) { throw "Install failed" }
+adb @target shell am start -n "$pkg/blocker.MainActivity"
+Write-Host "Now tap 'Turn on protection' on the phone."
