@@ -17,17 +17,11 @@ if (-not $env:JAVA_HOME) {
 $java = "$env:JAVA_HOME\bin"
 
 if (Test-Path build) { Remove-Item -Recurse -Force build }
-New-Item -ItemType Directory build\classes, build\gen | Out-Null
+New-Item -ItemType Directory build | Out-Null
 
-& "$bt\aapt2.exe" compile --dir res -o build\res.zip; Assert-Ok "aapt2 compile"
-& "$bt\aapt2.exe" link -o build\unsigned.apk -I $jar --manifest AndroidManifest.xml --java build\gen --custom-package blocker `
+& "$bt\aapt2.exe" link -o build\unsigned.apk -I $jar --manifest AndroidManifest.xml `
     --min-sdk-version 24 --target-sdk-version 35 `
-    --version-code 2100000000 --version-name 3.0 build\res.zip; Assert-Ok "aapt2 link"
-$sources = Get-ChildItem src, build\gen -Recurse -Filter *.java | Select-Object -ExpandProperty FullName
-& "$java\javac.exe" --release 11 -cp $jar -d build\classes $sources; Assert-Ok "javac"
-$classes = Get-ChildItem build\classes -Recurse -Filter *.class | Select-Object -ExpandProperty FullName
-& "$bt\d8.bat" --release --min-api 24 --lib $jar --output build $classes; Assert-Ok "d8"
-& "$java\jar.exe" uf build\unsigned.apk -C build classes.dex; Assert-Ok "adding classes.dex"
+    --version-code 2100000000 --version-name 4.0; Assert-Ok "aapt2 link"
 & "$bt\zipalign.exe" -f -p 4 build\unsigned.apk build\tiktok-blocker.apk; Assert-Ok "zipalign"
 
 if (-not (Test-Path release.jks)) {
