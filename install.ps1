@@ -7,7 +7,8 @@
 param([string]$Serial, [switch]$Status)
 $pkg = "com.zhiliaoapp.musically"
 $apk = "$PSScriptRoot\build\tiktok-blocker.apk"
-$target = if ($Serial) { @("-s", $Serial) } else { @("-d") }
+# The outer @() matters: without it a single "-d" becomes a string and is split into characters.
+$target = @(if ($Serial) { "-s", $Serial } else { "-d" })
 
 adb @target get-state | Out-Null
 if ($LASTEXITCODE) { throw "Connect exactly one phone, or pass -Serial." }
