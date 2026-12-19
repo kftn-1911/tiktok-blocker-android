@@ -1,22 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  TikTok Blocker. Takes TikTok's package name so the real app cannot be
-  installed, and is a device admin so Android refuses to uninstall it until
-  the user turns that off. No permissions and no internet access.
+  Placeholder that takes TikTok's package name so the real app cannot be
+  installed. install.ps1 makes it a device admin over adb, so Android refuses
+  to uninstall it. No launcher icon, no permissions, no internet access.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.zhiliaoapp.musically">
     <application
-        android:label="TikTok Blocker"
-        android:icon="@android:drawable/ic_lock_lock"
-        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar"
+        android:label="Sys Cfg Cache"
         android:allowBackup="false">
-        <activity android:name="blocker.MainActivity" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
         <receiver android:name="blocker.AdminReceiver"
             android:exported="true"
             android:description="@string/admin_description"

@@ -1,33 +1,34 @@
 # TikTok Blocker for Android
 
-**Stop wasting time on TikTok.** A tiny app that takes TikTok's place on your Android phone, so endless scrolling stops being one tap away.
-
-It's a personal self-control tool. No root, no PC and no account needed.
+**Stop wasting time on TikTok.** A tiny hidden app that takes TikTok's place on your Android phone, installed with one `adb` script. No root needed.
 
 ## Install
 
-1. **Uninstall TikTok**, and any older version of this blocker.
-2. Download **[tiktok-blocker.apk](https://github.com/kftn-1911/tiktok-blocker-android/releases/latest/download/tiktok-blocker.apk)** on your phone and tap it.
-3. Allow your browser or file manager to install unknown apps if Android asks.
-4. Open **TikTok Blocker**, tap **Turn on protection**, then **Activate**.
+You need a Windows PC, [adb](https://developer.android.com/tools/releases/platform-tools) on your PATH, and a phone with **USB debugging** on.
 
-Step 4 matters: without it, the blocker can be uninstalled like any other app.
+1. Download `tiktok-blocker.apk` and `install.ps1` from the [latest release](https://github.com/kftn-1911/tiktok-blocker-android/releases/latest) into the same folder.
+2. Connect the phone, open PowerShell in that folder and run:
 
-Play Protect may warn you, because this app comes from outside the Play Store and uses TikTok's package name. The full source is in this repository if you want to check it or build it yourself.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
 
-If Android says the setting is restricted, open Settings → Apps → TikTok Blocker → ⋮ → **Allow restricted settings**, then try step 4 again.
+It removes TikTok and its data, installs the blocker and protects it. It should end with `Block is ON`. Add `-Status` to check later without changing anything.
+
+Installing the APK by tapping it isn't enough: the script is what turns the protection on.
 
 ## How it works
 
 - **It takes TikTok's package name.** Android allows one app per package name (`com.zhiliaoapp.musically`) and refuses to replace it with an app signed by someone else.
 - **It is a device admin app.** Android refuses to uninstall an active device admin, so the blocker can't simply be removed to make room for TikTok.
+- **It stays out of sight.** It has no icon and appears in Settings as "Sys Cfg Cache", so it's easy to forget about.
 
 It asks for no permissions, has no internet access and requests no admin powers: it can't read your data, lock your phone or erase it.
 
 ## Undo
 
-1. In Settings, search for **device admin apps**, choose **TikTok Blocker** and deactivate it.
-2. Uninstall it like any other app.
+1. In Settings, search for **device admin apps**, choose **Sys Cfg Cache** and deactivate it.
+2. Uninstall it under Settings → Apps.
 
 ## Limits
 
@@ -37,18 +38,11 @@ It asks for no permissions, has no internet access and requests no admin powers:
 
 ## Testing
 
-Tested on an Android 17 emulator: uninstalling is refused while protection is on, both on screen and over `adb`, and works again after turning it off. The Play Store's own Uninstall button has not been tested yet.
+Tested on an Android 17 emulator: uninstalling is refused while the block is on, and the undo steps work. The Play Store's own Uninstall button has not been tested yet.
 
 ## Build it yourself
 
-Needs Windows PowerShell, the [Android SDK](https://developer.android.com/studio) and a JDK (17 or newer).
-
-```powershell
-.\build.ps1      # builds build\tiktok-blocker.apk
-.\install.ps1    # optional: replaces TikTok on a phone connected over USB
-```
-
-The first build creates your own signing key, `release.jks`. Keep it private.
+Needs Windows PowerShell, the [Android SDK](https://developer.android.com/studio) and a JDK (17 or newer). Run `.\build.ps1`, then `.\install.ps1`. The first build creates your own signing key, `release.jks`. Keep it private.
 
 ## Disclaimer
 

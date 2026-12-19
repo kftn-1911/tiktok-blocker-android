@@ -22,7 +22,7 @@ New-Item -ItemType Directory build\classes, build\gen | Out-Null
 & "$bt\aapt2.exe" compile --dir res -o build\res.zip; Assert-Ok "aapt2 compile"
 & "$bt\aapt2.exe" link -o build\unsigned.apk -I $jar --manifest AndroidManifest.xml --java build\gen --custom-package blocker `
     --min-sdk-version 24 --target-sdk-version 35 `
-    --version-code 2100000000 --version-name 2.0 build\res.zip; Assert-Ok "aapt2 link"
+    --version-code 2100000000 --version-name 3.0 build\res.zip; Assert-Ok "aapt2 link"
 $sources = Get-ChildItem src, build\gen -Recurse -Filter *.java | Select-Object -ExpandProperty FullName
 & "$java\javac.exe" --release 11 -cp $jar -d build\classes $sources; Assert-Ok "javac"
 $classes = Get-ChildItem build\classes -Recurse -Filter *.class | Select-Object -ExpandProperty FullName
